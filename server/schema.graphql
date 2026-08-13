@@ -1,0 +1,26 @@
+type Query {
+  jobs: [Job!]
+  job(id: ID!): Job
+  company(id: ID!): Company
+}
+
+type Company {
+  id: ID!
+  name: String!
+  description: String
+  """
+  Jobs can be nullable, so adding extra '!' makes its non-nullable
+  """
+  jobs: [Job!]!
+}
+
+type Job {
+  id: ID!
+  """
+  Date when job was published.
+  """
+  date: String!
+  title: String
+  company: Company!
+  description: String
+}
